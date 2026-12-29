@@ -44,6 +44,9 @@ def stable_bytes(path: Path, limit: int) -> bytes:
     """Reject symlinks/special files; bounded read with descriptor checks.
     POSIX no-follow/nonblocking flags when available. Trusted local directory.
     """
+    if os.name == "nt":
+        from ._windows import stable_bytes as windows_stable_bytes
+        return windows_stable_bytes(path, limit)
     before = path.lstat()
     require(stat.S_ISREG(before.st_mode), "not-regular-file")
     require(before.st_nlink == 1, "hardlinked-file")

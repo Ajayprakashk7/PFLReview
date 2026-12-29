@@ -311,3 +311,22 @@ class Cases(unittest.TestCase):
         for name in ("NUL", "con.txt", "COM1.PFL", "lpt9.cfg", "AUX.PFL", "PRN"):
             self.assertFalse(valid_filename(name))
         self.assertTrue(valid_filename("COM10.PFL"))
+
+    def test_regular_file_stable_native_read(self):
+        p = self.base / "ordinary.PFL"
+        p.write_bytes(b"a=100\r\n")
+        self.assertEqual(stable_bytes(p, 7), b"a=100\r\n")
+        with self.assertRaisesRegex(ReviewError, "input-size-limit"):
+            stable_bytes(p, 6)
+
+    @unittest.skipUnless(os.name == "nt", "Requires Windows native file APIs")
+    def test_windows_native_handle_read_without_python_stat(self):
+        p = self.base / "ordinary.PFL"
+        p.write_bytes(b"a=100\r\n")
+        with patch("os.fstat", side_effect=AssertionError("mixed metadata prohibited")), \
+             patch.object(Path, "lstat", side_effect=AssertionError("mixed metadata prohibited")):
+            self.assertEqual(stable_bytes(p, 7), b"a=100\r\n")
+        with self.assertRaises(ReviewError):
+            stable_bytes(Path(str(p) + ":synthetic"), 1024)
+        with self.assertRaises(ReviewError):
+            stable_bytes(p.parent, 1024)
