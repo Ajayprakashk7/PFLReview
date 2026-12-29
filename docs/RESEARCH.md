@@ -1,0 +1,24 @@
+# Problem evidence and scope selection
+
+Review date: 2026-12-30 IST. All evidence below is public documentation or user-reported problems, not proprietary customer data.
+
+## Why a layered offline review
+
+- [SAP Profile Files and Their Resolution Hierarchy](https://help.sap.com/docs/SAP_NETWEAVER_AS_ABAP_752/b17bd20044a44edb9aa7830ee52ffac3/10840a509ece466ce10000000a423f68.html) describes instance settings taking precedence over default-profile settings and the separate role of kernel defaults and command-line parameters.
+- [SAP Profiles — documented syntax](https://help.sap.com/saphelp_scm700_ehp01/helpdata/en/c4/3a610f505211d189550000e829fbbd/content.htm?no_cache=true) shows full-line comments and assignments, permits more than one instance to use the same profile, and recommends supported profile maintenance rather than direct operating-system editing.
+- [SAP Learning — configuring systems via profile parameters](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/configuring-sap-systems-via-profile-parameters) explains layered default/instance/kernel values and profile comparison/checking.
+- [SAP Community: sappfpar and copied default/instance profiles](https://community.sap.com/t5/technology-q-a/sappfpar-the-default-profile-and-instance-profiles/qaq-p/725455) describes a user's difficulty evaluating default and instance settings when profiling copies in a nonstandard folder. They resorted to a concatenation workaround. This is the direct motivation for explicit pairing and a local review.
+- [SAP Community: parameter value not reflecting in RZ11 from RZ10](https://community.sap.com/t5/technology-q-a/parameter-value-not-reflecting-in-rz11-from-rz10/qaq-p/11152087) includes a reported mismatch and duplicate-definition troubleshooting; [another instance/default precedence discussion](https://community.sap.com/t5/devops-and-system-administration-forum/profile-parameter-where-default-value-takes-precedence-over-instance-value/td-p/12148793) discusses inherited, stored and runtime values. These reports do not prove current SAP product bugs.
+- [SAP variables in profile values](https://help.sap.com/docs/abap_platform/e067931e0b0a4b2089f4db327879cd55/e05f0c5000efc06fe10000000a423f68.html) and [SAP formulas in profile values](https://help.sap.com/saphelp_snc700_ehp04/helpdata/en/a7/d631e255594dc19899706a3a7c3fe8/content.htm?no_cache=true) establish that a plain text parser cannot determine all resolved values. We deliberately do not emulate those expressions.
+
+## Established alternatives and differentiation
+
+- SAP [Checking Profile Files](https://help.sap.com/docs/ABAP_PLATFORM_NEW/e067931e0b0a4b2089f4db327879cd55/48c6090d895a154ee10000000a421937.html), RZ10/RZ11 and [RSPFPAR](https://help.sap.com/docs/ABAP_PLATFORM_NEW/e067931e0b0a4b2089f4db327879cd55/2e900a509ece466ce10000000a423f68.html) are SAP-specific validation and active-runtime tools. They are more authoritative; PFLReview is usable on copied files without a live installation or SAP binaries.
+- SAP Community [comparison and configuration validation discussion](https://community.sap.com/t5/technology-blog-posts-by-members/checking-profile-parameter-values-in-sap-netweaver-and-sap-hana/ba-p/13504550) describes the kernel `sappfpar` tool, OS grep, Solution Manager Configuration Validation and Focused Run Configuration and Security Analytics. Those may provide broader checks; this tool is not a replacement.
+- [SAP-samples/security-services-tools-inactive](https://github.com/SAP-samples/security-services-tools-inactive) contains ABAP security/analysis tools, including profile-related reports; they require an SAP environment rather than comparing copied profile manifests offline.
+- [OWASP pysap's parameter checks](https://github.com/OWASP/pysap/blob/master/examples/list_sap_parameters) target security parameter expectations. PFLReview deliberately does **not** score security settings or advise specific values.
+- Plain file diff, grep and scripts are valuable alternatives. They do not automatically combine an explicit default+instance pair into per-instance before/after selected-source results unless the caller builds that logic.
+
+The selected design is a non-executing, scoped static assignment comparison: it can show a default edit suppressed by unchanged instance definition, or same text whose source changes after override removal. It avoids guessing effective runtime values. No exhaustive competitor survey, novelty claim, demand estimate or endorsement is implied. No maintainer was contacted. Distinct from import/transport/package/patch gating and BASIS health-check aggregation: this addresses a profile-file review workflow only.
+
+No real SAP installation, customer file or credentials were used; all fixture values are invented.

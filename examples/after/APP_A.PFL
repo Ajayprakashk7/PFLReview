@@ -1,0 +1,5 @@
+# Synthetic instance A: still overrides the first two parameters.
+rdisp/wp_no_dia = 10
+rdisp/max_alt_modes = 6
+rdisp/wp_no_btc = 6
+SETENV_00 = MOCK_ROOT=$(DIR_INSTANCE)

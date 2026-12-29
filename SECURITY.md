@@ -1,0 +1,9 @@
+# Security and data handling
+
+PFLReview is a local, read-only comparison utility for approved profile copies in trusted directories. No subprocess, SAP kernel, environment substitution, network request or configuration edit is performed. Never provide live production file locations or credentials. A copied SAP profile can contain hosts, system names, paths, database names, security settings or secrets. Default redacted output excludes raw profile names, parameter names, values, paths and profile contents; it still discloses counts, structural line numbers, change types and anonymous ordinal groups. Redaction is not a legal anonymisation guarantee or authority to share.
+
+`--private` deliberately reveals sensitive original metadata and raw assignments. Use only in the approved environment. Do not upload either raw profiles or private output. Protect shell histories, redirected stdout, clipboard, CI logs, terminal scrollback and file permissions; this tool prints to stdout and cannot enforce storage permissions. Error diagnostics omit all raw path/value/key names even in private mode.
+
+Input file bounds, regular-file checks and no-follow/nonblocking flags where available reduce local read hazards. This is not a hostile-filesystem sandbox; use trusted stable folders and prevent concurrent writes. Each supplied file is re-read and its byte digest compared before the report, but reverted/transient changes can still escape observation. Hardlinked inputs, symlink/special-file leaves, reserved Windows device names in profile paths, unsupported encodings, duplicate keys and unsupported profile syntax fail closed. No profile formula or command is evaluated. Output is bounded, not atomic; stop on incomplete status.
+
+For potential vulnerabilities, prepare an invented minimal fixture only. If private vulnerability reporting is enabled use it, otherwise request a private channel without publishing sensitive details. No SLA or bounty is promised.

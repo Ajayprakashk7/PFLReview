@@ -1,0 +1,5 @@
+# Invented snapshot. Not recommended production settings.
+rdisp/wp_no_dia = 10
+rdisp/max_alt_modes = 6
+login/system_client = 100
+rdisp/wp_no_btc = 4

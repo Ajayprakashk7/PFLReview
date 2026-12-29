@@ -1,0 +1,394 @@
+{
+  "candidate_variation": [
+    {
+      "all_instances_literal": true,
+      "distinct_literal_values": 1,
+      "known_literal_instances": 2,
+      "parameter": "parameter-001"
+    },
+    {
+      "all_instances_literal": true,
+      "distinct_literal_values": 2,
+      "known_literal_instances": 2,
+      "parameter": "parameter-002"
+    },
+    {
+      "all_instances_literal": true,
+      "distinct_literal_values": 2,
+      "known_literal_instances": 2,
+      "parameter": "parameter-003"
+    },
+    {
+      "all_instances_literal": true,
+      "distinct_literal_values": 2,
+      "known_literal_instances": 2,
+      "parameter": "parameter-004"
+    }
+  ],
+  "counts": {
+    "explicit-added": 0,
+    "explicit-removed": 0,
+    "literal-changed": 3,
+    "masked-change": 2,
+    "source-changed": 1,
+    "unchanged": 2,
+    "unresolved": 0
+  },
+  "privacy": "redacted",
+  "rows": [
+    {
+      "after": {
+        "kind": "literal",
+        "line": 4,
+        "source": "default"
+      },
+      "before": {
+        "kind": "literal",
+        "line": 4,
+        "source": "instance"
+      },
+      "changed_layers": [
+        "instance"
+      ],
+      "classification": "source-changed",
+      "instance": "instance-001",
+      "layers": {
+        "after": {
+          "default": {
+            "kind": "literal",
+            "line": 4,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "not-set",
+            "line": null,
+            "source": null
+          }
+        },
+        "before": {
+          "default": {
+            "kind": "literal",
+            "line": 4,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 4,
+            "source": "instance"
+          }
+        }
+      },
+      "parameter": "parameter-001"
+    },
+    {
+      "after": {
+        "kind": "literal",
+        "line": 4,
+        "source": "default"
+      },
+      "before": {
+        "kind": "literal",
+        "line": 4,
+        "source": "default"
+      },
+      "changed_layers": [],
+      "classification": "unchanged",
+      "instance": "instance-002",
+      "layers": {
+        "after": {
+          "default": {
+            "kind": "literal",
+            "line": 4,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "not-set",
+            "line": null,
+            "source": null
+          }
+        },
+        "before": {
+          "default": {
+            "kind": "literal",
+            "line": 4,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "not-set",
+            "line": null,
+            "source": null
+          }
+        }
+      },
+      "parameter": "parameter-001"
+    },
+    {
+      "after": {
+        "kind": "literal",
+        "line": 3,
+        "source": "instance"
+      },
+      "before": {
+        "kind": "literal",
+        "line": 3,
+        "source": "instance"
+      },
+      "changed_layers": [
+        "default"
+      ],
+      "classification": "masked-change",
+      "instance": "instance-001",
+      "layers": {
+        "after": {
+          "default": {
+            "kind": "literal",
+            "line": 3,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 3,
+            "source": "instance"
+          }
+        },
+        "before": {
+          "default": {
+            "kind": "literal",
+            "line": 3,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 3,
+            "source": "instance"
+          }
+        }
+      },
+      "parameter": "parameter-002"
+    },
+    {
+      "after": {
+        "kind": "literal",
+        "line": 3,
+        "source": "default"
+      },
+      "before": {
+        "kind": "literal",
+        "line": 3,
+        "source": "default"
+      },
+      "changed_layers": [
+        "default"
+      ],
+      "classification": "literal-changed",
+      "instance": "instance-002",
+      "layers": {
+        "after": {
+          "default": {
+            "kind": "literal",
+            "line": 3,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "not-set",
+            "line": null,
+            "source": null
+          }
+        },
+        "before": {
+          "default": {
+            "kind": "literal",
+            "line": 3,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "not-set",
+            "line": null,
+            "source": null
+          }
+        }
+      },
+      "parameter": "parameter-002"
+    },
+    {
+      "after": {
+        "kind": "literal",
+        "line": 4,
+        "source": "instance"
+      },
+      "before": {
+        "kind": "literal",
+        "line": 5,
+        "source": "instance"
+      },
+      "changed_layers": [],
+      "classification": "unchanged",
+      "instance": "instance-001",
+      "layers": {
+        "after": {
+          "default": {
+            "kind": "literal",
+            "line": 5,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 4,
+            "source": "instance"
+          }
+        },
+        "before": {
+          "default": {
+            "kind": "literal",
+            "line": 5,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 5,
+            "source": "instance"
+          }
+        }
+      },
+      "parameter": "parameter-003"
+    },
+    {
+      "after": {
+        "kind": "literal",
+        "line": 2,
+        "source": "instance"
+      },
+      "before": {
+        "kind": "literal",
+        "line": 2,
+        "source": "instance"
+      },
+      "changed_layers": [
+        "instance"
+      ],
+      "classification": "literal-changed",
+      "instance": "instance-002",
+      "layers": {
+        "after": {
+          "default": {
+            "kind": "literal",
+            "line": 5,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 2,
+            "source": "instance"
+          }
+        },
+        "before": {
+          "default": {
+            "kind": "literal",
+            "line": 5,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 2,
+            "source": "instance"
+          }
+        }
+      },
+      "parameter": "parameter-003"
+    },
+    {
+      "after": {
+        "kind": "literal",
+        "line": 2,
+        "source": "instance"
+      },
+      "before": {
+        "kind": "literal",
+        "line": 2,
+        "source": "instance"
+      },
+      "changed_layers": [
+        "default"
+      ],
+      "classification": "masked-change",
+      "instance": "instance-001",
+      "layers": {
+        "after": {
+          "default": {
+            "kind": "literal",
+            "line": 2,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 2,
+            "source": "instance"
+          }
+        },
+        "before": {
+          "default": {
+            "kind": "literal",
+            "line": 2,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "literal",
+            "line": 2,
+            "source": "instance"
+          }
+        }
+      },
+      "parameter": "parameter-004"
+    },
+    {
+      "after": {
+        "kind": "literal",
+        "line": 2,
+        "source": "default"
+      },
+      "before": {
+        "kind": "literal",
+        "line": 2,
+        "source": "default"
+      },
+      "changed_layers": [
+        "default"
+      ],
+      "classification": "literal-changed",
+      "instance": "instance-002",
+      "layers": {
+        "after": {
+          "default": {
+            "kind": "literal",
+            "line": 2,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "not-set",
+            "line": null,
+            "source": null
+          }
+        },
+        "before": {
+          "default": {
+            "kind": "literal",
+            "line": 2,
+            "source": "default"
+          },
+          "instance": {
+            "kind": "not-set",
+            "line": null,
+            "source": null
+          }
+        }
+      },
+      "parameter": "parameter-004"
+    }
+  ],
+  "schema_version": 1,
+  "scope": {
+    "instances": 2,
+    "parameters": 4
+  },
+  "status": "changed"
+}

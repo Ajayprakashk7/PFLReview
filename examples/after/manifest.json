@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "default": "DEFAULT.PFL",
+  "instances": [
+    {"id": "synthetic-app-a", "profile": "APP_A.PFL"},
+    {"id": "synthetic-app-b", "profile": "APP_B.PFL"}
+  ],
+  "parameters": [
+    "rdisp/wp_no_dia",
+    "rdisp/max_alt_modes",
+    "login/system_client",
+    "rdisp/wp_no_btc"
+  ]
+}
